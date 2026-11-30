@@ -228,7 +228,7 @@ pub fn assemble(project: &Project, files: Vec<(PathBuf, FileFacts)>) -> Graph {
         version: FORMAT_VERSION,
         project: project.name.clone(),
         path: project.root.to_string_lossy().into_owned(),
-        generator: format!("puml-extract {} (mago 1.54.0)", env!("CARGO_PKG_VERSION")),
+        generator: format!("puml-extract {} (mago 1.61.0)", env!("CARGO_PKG_VERSION")),
         roots: project.psr4.iter().map(|root| root.prefix.clone()).collect(),
         packages,
         classes,

@@ -27,7 +27,7 @@ in a browser. Passing tests do not prove a view is legible.
 (cd extractor && cargo build --release)
 ```
 
-- Build from inside `extractor/`. `rust-toolchain.toml` pins 1.99.0, and a build from the repository root
+- Build from inside `extractor/`. `rust-toolchain.toml` pins 1.100.0, and a build from the repository root
   picks up the wrong rustc.
 - The viewer is compiled into the binary with `include_str!`. After any change in `viewer/`, rebuild and
   regenerate `out/`, or you are checking the old viewer.
