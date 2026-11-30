@@ -2,7 +2,7 @@ name: CI
 
 on:
   push:
-    branches: [puml-viewer]
+    branches: [main]
   pull_request:
 
 permissions:
