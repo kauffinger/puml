@@ -6,7 +6,7 @@ and judges the architecture verdict. A static viewer draws that graph with Graph
 browser. The viewer is compiled into the binary, and `--html` writes both into one file.
 
 ```
-extractor/   puml-extract (Rust, links mago 1.54.0)
+extractor/   puml-extract (Rust, links mago 1.61.0)
   src/collect.rs    per-file facts: declarations, members and every resolved name
   src/assemble.rs   modules, packages, edges and the graph
   src/laravel.rs    Eloquent relations and facades
@@ -299,8 +299,10 @@ request with a stand-in for `gh`.
 Every dependency here was at least 7 days old when it was added:
 
 - **pnpm** enforces this with `minimumReleaseAge: 10080` in `pnpm-workspace.yaml`.
-- **Cargo** has no such setting. `Cargo.lock` was generated with `--publish-time` set 7 days back, and
-  the mago crates are pinned to `=1.54.0`.
+- **Cargo** has no such setting on stable. `Cargo.lock` was generated with `--publish-time` set 7 days
+  back, and the mago crates are pinned to `=1.61.0`. The mago crates we depend on pull in other mago
+  crates with caret requirements, so after an upgrade check that `cargo update` did not lock one of
+  those, such as `mago-bytes`, to a release younger than 7 days.
 - **Composer** (2.10) has no release-age setting either. Corpora without a committed lock were resolved
   with `composer update --no-install`. Any package younger than 7 days was then pinned with `--with
   vendor/package:version` before installing.
